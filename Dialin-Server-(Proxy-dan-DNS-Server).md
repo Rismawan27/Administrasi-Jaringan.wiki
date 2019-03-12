@@ -202,3 +202,33 @@ Server: 192.168.5.5
 Address: 192.168.5.5#53
 
 5.5.168.192.in-addr.arpa name = bem.poltektedc.org.
+
+
+# Prinsip Kerja Proxy
+
+Proxy merupakan pihak ketiga yang berdiri ditengah-tengah antara kedua pihak yang saling berhubungan dan berfungsi sebagai perantara Secara prinsip pihak pertama dan pihak kedua tidak secara langsung berhubungan, akan tetapi masing-masing berhubungan dengan perantara, yaitu proxy Dalam kehidupan di sekolah, fungsi proxy server dapat dianalogikan sebagai berikut. Seorang siswa meminjam buku di perpustakaan, kadang si siswa tidak diperbolehkan langsung mencari dan mengambil sendiri buku yang diinginkan. dari rak, tetapi ia meminta buku tersebut kepada petugas, tentu saja dengan memberikan nomor atau kode bukunya, dan kemudian petugas tersebut yang akan mencarikan dan mengambilkan bukunya. Dalam kasus ini, petugas perpustakaan tersebut telah bertindak sebagai perantara atau Proxy. Petugas tersebut juga bisa memastikan dan menjaga misalnya, agar siswa hanya bisa meminjam buku untuk siswa, sedangkan guru boleh meminjam buku semua buku, atau masyarakat umum hanya boleh meminjam buku tertentu Mungkin proses tersebut menjadi lebih lama dibandingkan bila kita langsung mencari dan mengambil sendiri buku yang kita inginkan. Namun bila saja setiap kali petugas mencari dan mengambil buku untuk seseorang, si petugas juga membuat beberapa salinan dari buku tersebut sebelum memberikan bukunya kepada orang yang meminta, dan menyimpannya di atas meja pelayanan, maka bila ada orang lain yang meminta buku tertentu, sangat besar kemungkinan buku yang diminta sudah tersedia salinannya diatas meja, dan si petugas tinggal memberikannya langsung. Hasilnya adalah layanan yang lebih cepat dan sekaligus keamanan yang baik
+
+# Instalasi dan konfigurasi DNS Server
+
+1.	Install aplikasi Squid3
+2.	Mengubah alamat IP
+Ketikkan perintah berikut di terminal: “nano /etc/network/interfaces”, Lalu masukkan alamat IP yang akan digunakan untuk proxy server
+3.	Restart network
+Langkah selanjutnya merestart jaringan agar IP pada Ubuntu berubah, ketikan perintah “/etc/init.d/networking restart” pada terminal untuk merestart jaringan.
+4.	Mengkonfigurasi file squid
+Masuklah pada direktori squid lalu buka file konfigurasi squid dengan mengetikan perintah “nano squid.conf”.
+5.	Membuat file “urlblok.txt” pada direktori squid
+Langkah selanjutnya membuat file urlblok.txt pada direktori squid untuk memblok situs-situs  yang kita inginkan.
+6.	Mengkonfigurasi jaringan browser
+Bukalah browser anda, Open menu-Preferences-Advanced-Network-Setting dan lakukan konfigurasi
+7.	Buka situs yang kita setting pada urlblok.txt
+Bukalah situs yang kita blokir dan tampilan situs yang kita buka
+8.	Menambahkan Authentication
+kita bisa menambahkan authentication atau hak akses berupa Username dan Password dengan menginstall “Apache2-utils” dengan mengetikkan perintah “apt-get install apache2-utils” pada terminal.
+9.	Mengubah isi konfigurasi squid
+Buka kembali kofigurasi squid dan edit isi file squid.conf
+10.	Membuat hak akses
+Ketikkan perintah “htpasswd –c /etc/squid.users [nama user]” pada terminal untuk membuat hak akses.
+11.	Buka situs yang kita blokir
+Buka kembali situs yang telah kita blokir dan proxy akan meminta hak akses untuk membuka situs.
+
