@@ -22,7 +22,8 @@ Diperlukan nameserver, untuk root server, top level domain (.id), name server ac
 8. Name server ARC, .arc.itb.ac.id, menjawab ke local domain name server berupa alamat station.arc.itb.ac.id, selanjutnya local name sever meneruskan jawaban ke komputer client
 9. Akhirnya komputer client mengetahui alamat IP station.arc.itb.ac.id, sehingga ia dapat memulai koneksi TCP/IP le station.arc.itb.ac.id
 
-**Instalasi dan Konfigurasi DNS Server Pada Ubuntu Server 16**
+#Instalasi dan Konfigurasi DNS Server Pada Ubuntu Server 16
+
 -> Konfigurasi Ip Address
 
 nano /etc/network/interfaces
