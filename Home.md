@@ -1,6 +1,9 @@
 NAMA : Rismawan Sigit D
+
 NAMA PANGGILAN : Sigit 
+
 KAMPUS TEDC BANDUNG 
+
 TEKNIK INFORMATIKA 
 
 
