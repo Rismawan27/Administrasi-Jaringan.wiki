@@ -1,0 +1,83 @@
+NAMA : Rismawan Sigit D
+
+NIM  : D11161059
+
+
+**Dialin Server (Proxy dan DNS Server)**
+
+**PRINSIP KERJA DNS**
+
+          Prinsip kerja DNS adalah dengan pendelegasian setiap name server. Setiap name server mengikuti hierarki penamaan DNS tersebut.Misalnya untuk alamat station.arc.itb.ac.id kurang lebih langkah yang dilakukan adalah seperti ini:
+
+   Diperlukan nameserver, untuk root server, top level domain (.id), name server academic (.ac.id), name server itb(.itb.ac.id) dan name server arc (.arc.itb.ac.id). Untuk menemukan alamat IP dari station.arc.itb.ac.id ,
+
+1. Pertama-tama komputer client akan menanyakan pada local name servernya.
+2. Pada local name server akan menanyakan station.arc.itb.ac.id pada root server, biasanya tipe alamat server ini sudah diketahui name server. KArena alamatnya memang cenderung sudah fixed, maka disebut tipe hint (cache). Pada instalasi program name sever biasanya langsung didapatkan data root server ini (kalau tidak salah ada 13 root server di dunia).
+3. Root server akan menjawab bahwa, domain .id sudah ia delegasikan pada name server .id
+4. Local name server akan menanyakan pada name server .id,
+5. name server .id manjawab, bahwa domain .ac.id, sudah ia delegasikan pada name server academic .ac.id
+6. Local name server menanyakan pada name server academic .ac.id
+7. Name server academic .ac.id, menjawab, bahwa domain .itb.ac.id sudah ia delagasikan pada name server itb .itb.ac.id
+6. Local name server menanyakan pada name server itb .itb.ac.id
+7. Name server academic .ac.id, menjawab, bahwa domain arc.itb.ac.id sudah ia delegasikan pada name server arc .arc.itb.ac.id
+6. Local name server menanyakan pada name server arc .arc.itb.ac.id
+7. Name server .arc.itb.ac.id melookup databasenya, dan ternyata station.arc.itb.ac.id memang berada pada zonenya dan dalam database zone
+8. Name server ARC, .arc.itb.ac.id, menjawab ke local domain name server berupa alamat station.arc.itb.ac.id, selanjutnya local name sever meneruskan jawaban ke komputer client
+9. Akhirnya komputer client mengetahui alamat IP station.arc.itb.ac.id, sehingga ia dapat memulai koneksi TCP/IP le station.arc.itb.ac.id
+
+**Instalasi dan Konfigurasi DNS Server Pada Ubuntu Server 16**
+
+->Konfigurasi Ip Address dengan perintah
+nano /etc/network/interfaces
+Isikan configurasi Ip Address seperti dibawah
+
+# The primary network interface
+
+auto enp0s3
+
+iface enp0s3 inet static <- Alamat Ip Server
+
+    `address 192.168.5.5`
+
+    `netmask 255.255.255.0`
+
+    `network 192.168.5.0`
+
+    `dns-nameservers 192.168.5.5`
+
+    `dns-search bem.poltektedc.org`
+auto enp0s8
+
+iface enp0s8 inet dhcp <- Alamat Ip ISP Untuk Koneksi ke Internet
+
+Install DNS Server
+apt-get install bind9
+Masuk ke Direktori Bind9
+cd /etc/bind
+Configurasi File named.conf.local
+nano named.conf.local
+Isikan Configurasi Seperti Dibawah
+
+zone "bem.poltektedc.org" {
+
+type master;
+
+file "/etc/bind/db.1";
+
+};
+
+zone "5.168.192.in-addr.arpa" {
+
+type master;
+
+file "/etc/bind/db.2";
+
+};
+
+Sesudah itu save configurasinya dengan ctrl+x y Enter
+
+-> Copykan file db.local ke db.1 dan db.127 ke db.2
+
+cp db.local db.1
+
+cp db.127 db.2
