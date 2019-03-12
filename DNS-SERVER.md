@@ -29,7 +29,7 @@ nano /etc/network/interfaces
 
 Isikan konfigurasi Ip Address seperti dibawah
 
-The primary network interface
+# The primary network interface
 
 auto enp0s3
 
