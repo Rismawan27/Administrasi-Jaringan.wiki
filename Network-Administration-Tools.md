@@ -49,5 +49,7 @@ installer akan melakukan kegiatan bersih-bersih file installer sebelum reboot.
 22. Menu Boot Loader 
 Komputer akan boot dari harddisk setelah DVD / iso kita unmount. Anda bisa membiarkan menu boot loader untuk memilih opsi default.
 23. Login Prompt Ubuntu Server 16.04 
-24. Update package 
+
+
+# Updating installasi dan Pemeriksaan service
 Untuk Update package gunakan printah apt-get update
