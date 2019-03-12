@@ -3,8 +3,6 @@ NAMA : Rismawan Sigit D
 NIM  : D11161059
 
 
-**Dialin Server (Proxy dan DNS Server)**
-
 **PRINSIP KERJA DNS**
 Prinsip kerja DNS adalah dengan pendelegasian setiap name server. Setiap name server mengikuti hierarki penamaan DNS tersebut.Misalnya untuk alamat station.arc.itb.ac.id kurang lebih langkah yang dilakukan adalah seperti ini:
 
@@ -31,7 +29,7 @@ nano /etc/network/interfaces
 
 Isikan konfigurasi Ip Address seperti dibawah
 
-# The primary network interface
+The primary network interface
 
 auto enp0s3
 
