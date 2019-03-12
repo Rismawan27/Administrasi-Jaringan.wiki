@@ -1,5 +1,6 @@
 Nama : Rismawan Sigit D
-NiM  : D11161059
+
+NIM : D11161059
 
 Network Administration Tools
 
