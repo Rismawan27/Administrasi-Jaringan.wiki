@@ -25,10 +25,11 @@ Diperlukan nameserver, untuk root server, top level domain (.id), name server ac
 9. Akhirnya komputer client mengetahui alamat IP station.arc.itb.ac.id, sehingga ia dapat memulai koneksi TCP/IP le station.arc.itb.ac.id
 
 **Instalasi dan Konfigurasi DNS Server Pada Ubuntu Server 16**
+-> Konfigurasi Ip Address
 
-->Konfigurasi Ip Address dengan perintah
 nano /etc/network/interfaces
-Isikan configurasi Ip Address seperti dibawah
+
+Isikan konfigurasi Ip Address seperti dibawah
 
 # The primary network interface
 
@@ -49,13 +50,19 @@ auto enp0s8
 
 iface enp0s8 inet dhcp <- Alamat Ip ISP Untuk Koneksi ke Internet
 
-Install DNS Server
+-> Install DNS Server
+
 apt-get install bind9
-Masuk ke Direktori Bind9
+
+-> Masuk ke Direktori Bind9
+
 cd /etc/bind
-Configurasi File named.conf.local
+
+-> konfigurasi File named.conf.local
+
 nano named.conf.local
-Isikan Configurasi Seperti Dibawah
+
+Isikan konfigurasi Seperti Dibawah
 
 zone "bem.poltektedc.org" {
 
@@ -73,7 +80,7 @@ file "/etc/bind/db.2";
 
 };
 
-Sesudah itu save configurasinya dengan ctrl+x y Enter
+Sesudah itu save konfigurasinya dengan ctrl+x y Enter
 
 -> Copykan file db.local ke db.1 dan db.127 ke db.2
 
