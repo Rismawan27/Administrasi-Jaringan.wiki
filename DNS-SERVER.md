@@ -3,7 +3,7 @@ NAMA : Rismawan Sigit D
 NIM  : D11161059
 
 
-**PRINSIP KERJA DNS**
+# PRINSIP KERJA DNS
 Prinsip kerja DNS adalah dengan pendelegasian setiap name server. Setiap name server mengikuti hierarki penamaan DNS tersebut.Misalnya untuk alamat station.arc.itb.ac.id kurang lebih langkah yang dilakukan adalah seperti ini:
 
 Diperlukan nameserver, untuk root server, top level domain (.id), name server academic (.ac.id), name server itb(.itb.ac.id) dan name server arc (.arc.itb.ac.id). Untuk menemukan alamat IP dari station.arc.itb.ac.id ,
@@ -29,7 +29,7 @@ nano /etc/network/interfaces
 
 Isikan konfigurasi Ip Address seperti dibawah
 
-# The primary network interface
+The primary network interface
 
 auto enp0s3
 
@@ -48,15 +48,15 @@ auto enp0s8
 
 iface enp0s8 inet dhcp <- Alamat Ip ISP Untuk Koneksi ke Internet
 
--> Install DNS Server
+->Install DNS Server
 
 apt-get install bind9
 
--> Masuk ke Direktori Bind9
+->Masuk ke Direktori Bind9
 
 cd /etc/bind
 
--> konfigurasi File named.conf.local
+->konfigurasi File named.conf.local
 
 nano named.conf.local
 
@@ -80,7 +80,7 @@ file "/etc/bind/db.2";
 
 Sesudah itu save konfigurasinya dengan ctrl+x y Enter
 
--> Copykan file db.local ke db.1 dan db.127 ke db.2
+->Copykan file db.local ke db.1 dan db.127 ke db.2
 
 cp db.local db.1
 
