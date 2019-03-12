@@ -161,7 +161,7 @@ Lalu Sesuaikan Konfigurasinya Seperti Dibawah
 
 192.168.5.5 bem.poltektedc.org
 
-# The following lines are desirable for IPv6 capable hosts
+#The following lines are desirable for IPv6 capable hosts
 
 ::1 localhost ip6-localhost ip6-loopback
 
