@@ -1,1 +1,7 @@
-Welcome to the Administrasi-Jaringan wiki!
+NAMA : Rismawan Sigit D
+NAMA PANGGILAN : Sigit 
+KAMPUS TEDC BANDUNG 
+TEKNIK INFORMATIKA 
+
+
+
